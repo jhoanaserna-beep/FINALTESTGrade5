@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 4 EFL Asia Test</title>
+    <style>
+        :root {
+            --primary: #1b365d;
+            --secondary: #2e6f40;
+            --accent: #7a4b00;
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --text: #333333;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            -webkit-user-select: none;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .student-gate {
+            background: #fff3cd;
+            border: 2px solid #ffeeba;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .gate-title {
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        .student-info input {
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .student-info input:focus {
+            border-color: var(--primary);
+        }
+
+        .section-header {
+            color: var(--secondary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 5px;
+            margin-top: 40px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .unit-header {
+            color: var(--accent);
+            font-size: 16px;
+            margin-top: 25px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .audio-btn {
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 1px solid #bae6fd;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        .audio-btn:active {
+            background: #bae6fd;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 14px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-size: 15px;
+        }
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            width: 22px;
+            height: 22px;
+            accent-color: var(--primary);
+        }
+
+        .option-label.selected {
+            background-color: #ebf5ff;
+            border-color: #3b82f6;
+        }
+
+        .sequence-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .sequence-item {
+            display: flex;
+            align-items: center;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            justify-content: space-between;
+        }
+
+        .sequence-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .sequence-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            margin-right: 15px;
+        }
+
+        .sequence-input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-top: 40px;
+            cursor: pointer;
+        }
+
+        #result-box {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #a7f3d0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>GRADE 4 EFL COMPREHENSIVE TEST</h1>
+    <div class="subtitle">Units 1 - 4: Cultural Journeys Across Asia</div>
+
+    <div class="student-gate">
+        <div class="gate-title">👇 Type your Name and Student Number first:</div>
+        <div class="student-info">
+            <input type="text" id="student-name" placeholder="Full Name" required>
+            <input type="text" id="student-number" placeholder="Number (e.g. 12)" required>
+        </div>
+    </div>
+
+    <form id="quiz-form">
+        <div class="section-header">PART 1: MULTIPLE CHOICE QUESTIONS (90 Points total - 3 points each)</div>
+        <p style="font-style: italic; color: #666;">Directions: Tap the best answer (A, B, or C).</p>
+
+        <!-- UNIT 1 -->
+        <div class="unit-header">Unit 1: Japan</div>
+        
+        <div class="question-block">
+            <div class="question-text">
+                <span>1. In which part of Asia is Japan located?</span>
+                <button type="button" class="audio-btn" onclick="speakText('In which part of Asia is Japan located?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q1" value="A"> A) Southeast Asia</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> B) South Asia</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> C) East Asia</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>2. What is the capital city of Japan?</span>
+                <button type="button" class="audio-btn" onclick="speakText('What is the capital city of Japan?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q2" value="A"> A) Manila</label>
+                <label class="option-label"><input type="radio" name="q2" value="B"> B) Tokyo</label>
+                <label class="option-label"><input type="radio" name="q2" value="C"> C) Bangkok</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>3. People who live in Japan are _________?</span>
+                <button type="button" class="audio-btn" onclick="speakText('People who live in Japan are...?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q3" value="A"> A) Thai</label>
+                <label class="option-label"><input type="radio" name="q3" value="B"> B) Filipino</label>
+                <label class="option-label"><input type="radio" name="q3" value="C"> C) Japanese</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>4. A very fast transportation in Japan is ___________.</span>
+                <button type="button" class="audio-btn" onclick="speakText('A very fast transportation in Japan is...')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q4" value="A"> A) Bullet train</label>
+                <label class="option-label"><input type="radio" name="q4" value="B"> B) Jeepney</label>
+                <label class="option-label"><input type="radio" name="q4" value="C"> C) Tuk-tuk</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>5. The highest mountain in Japan is ______________.</span>
+                <button type="button" class="audio-btn" onclick="speakText('The highest mountain in Japan is...')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q5" value="A"> A) Chocolate Hills</label>
+                <label class="option-label"><input type="radio" name="q5" value="B"> B) Mount Fuji</label>
+                <label class="option-label"><input type="radio" name="q5" value="C"> C) Mount Taj Mahal</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>6. Children's Day is a special festival in which country?</span>
+                <button type="button" class="audio-btn" onclick="speakText('Children\'s Day is a special festival in which country?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q6" value="A"> A) India</label>
+                <label class="option-label"><input type="radio" name="q6" value="B"> B) Thailand</label>
+                <label class="option-label"><input type="radio" name="q6" value="C"> C) Japan</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>7. These are delicious Japanese foods.</span>
+                <button type="button" class="audio-btn" onclick="speakText('These are delicious Japanese foods.')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q7" value="A"> A) Sushi, mochi, takoyaki, ramen</label>
+                <label class="option-label"><input type="radio" name="q7" value="B"> B) Rice and curry, samosa, pad thai</label>
+                <label class="option-label"><input type="radio" name="q7" value="C"> C) Putong-puti, sticky rice, sushi</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>8. Does he like ramen? Yes, ___________.</span>
+                <button type="button" class="audio-btn" onclick="speakText('Does he like ramen? Yes...')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q8" value="A"> A) he do</label>
+                <label class="option-label"><input type="radio" name="q8" value="B"> B) he does</label>
+                <label class="option-label"><input type="radio" name="q8" value="C"> C) he likes</label>
+            </div>
+        </div>
+
+        <!-- UNIT 2 -->
+        <div class="unit-header">Unit 2: The Philippines</div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>9. The Philippines is located in which part of Asia?</span>
+                <button type="button" class="audio-btn" onclick="speakText('The Philippines is located in which part of Asia?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q9" value="A"> A) East Asia</label>
+                <label class="option-label"><input type="radio" name="q9" value="B"> B) Southeast Asia</label>
+                <label class="option-label"><input type="radio" name="q9" value="C"> C) South Asia</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>10. What is the capital city of the Philippines?</span>
+                <button type="button" class="audio-btn" onclick="speakText('What is the capital city of the Philippines?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q10" value="A"> A) Manila</label>
+                <label class="option-label"><input type="radio" name="q10" value="B"> B) New Delhi</label>
+                <label class="option-label"><input type="radio" name="q10" value="C"> C) Tokyo</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>11. What languages do people in the Philippines mainly speak?</span>
+                <button type="button" class="audio-btn" onclick="speakText('What languages do people in the Philippines mainly speak?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q11" value="A"> A) Japanese and English</label>
+                <label class="option-label"><input type="radio" name="q11" value="B"> B) Filipino and English</label>
+                <label class="option-label"><input type="radio" name="q11" value="C"> C) Hindi and Thai</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>12. It is a colorful transportation in the Philippines.</span>
+                <button type="button" class="audio-btn" onclick="speakText('It is a colorful transportation in the Philippines.')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q12" value="A"> A) Tuk-tuk</label>
+                <label class="option-label"><input type="radio" name="q12" value="B"> B) Bullet train</label>
+                <label class="option-label"><input type="radio" name="q12" value="C"> C) Jeepney</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>13. A famous brown, cone shaped hills in the Philippines.</span>
+                <button type="button" class="audio-btn" onclick="speakText('A famous brown, cone shaped hills in the Philippines.')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q13" value="A"> A) Mount Fuji</label>
+                <label class="option-label"><input type="radio" name="q13" value="B"> B) Chocolate Hills</label>
+                <label class="option-label"><input type="radio" name="q13" value="C"> C) Grand Palace</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>14. Which colorful, dancing festival is celebrated in the Philippines?</span>
+                <button type="button" class="audio-btn" onclick="speakText('Which colorful, dancing festival is celebrated in the Philippines?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q14" value="A"> A) Sinulog Festival</label>
+                <label class="option-label"><input type="radio" name="q14" value="B"> B) Songkran Festival</label>
+                <label class="option-label"><input type="radio" name="q14" value="C"> C) Holi Festival</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>15. What is putong-puti?</span>
+                <button type="button" class="audio-btn" onclick="speakText('What is putong puti?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q15" value="A"> A) A type of fast train</label>
+                <label class="option-label"><input type="radio" name="q15" value="B"> B) A delicious Filipino steamed rice cake</label>
+                <label class="option-label"><input type="radio" name="q15" value="C"> C) A big mountain</label>
+            </div>
+        </div>
+
+        <!-- UNIT 3 -->
+        <div class="unit-header">Unit 3: Thailand</div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>16. Thailand is located in which region of Asia?</span>
+                <button type="button" class="audio-btn" onclick="speakText('Thailand is located in which region of Asia?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q16" value="A"> A) Southeast Asia</label>
+                <label class="option-label"><input type="radio" name="q16" value="B"> B) East Asia</label>
+                <label class="option-label"><input type="radio" name="q16" value="C"> C) South Asia</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>17. What is the capital city of Thailand?</span>
+                <button type="button" class="audio-btn" onclick="speakText('What is the capital city of Thailand?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q17" value="A"> A) New Delhi</label>
+                <label class="option-label"><input type="radio" name="q17" value="B"> B) Tokyo</label>
+                <label class="option-label"><input type="radio" name="q17" value="C"> C) Bangkok</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>18. Thai people speak __________ language.</span>
+                <button type="button" class="audio-btn" onclick="speakText('Thai people speak what language?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q18" value="A"> A) Hindi</label>
+                <label class="option-label"><input type="radio" name="q18" value="B"> B) Thai</label>
+                <label class="option-label"><input type="radio" name="q18" value="C"> C) Filipino</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>19. It is a famous transportation in Thailand.</span>
+                <button type="button" class="audio-btn" onclick="speakText('It is a famous transportation in Thailand.')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q19" value="A"> A) Jeepney</label>
+                <label class="option-label"><input type="radio" name="q19" value="B"> B) Bullet train</label>
+                <label class="option-label"><input type="radio" name="q19" value="C"> C) Tuk-tuk</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>20. What beautiful royal building can you visit in Bangkok, Thailand?</span>
+                <button type="button" class="audio-btn" onclick="speakText('What beautiful royal building can you visit in Bangkok, Thailand?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q20" value="A"> A) The Grand Palace</label>
+                <label class="option-label"><input type="radio" name="q20" value="B"> B) The Taj Mahal</label>
+                <label class="option-label"><input type="radio" name="q20" value="C"> C) Mount Fuji</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>21. What are two famous Thai foods you can try?</span>
+                <button type="button" class="audio-btn" onclick="speakText('What are two famous Thai foods you can try?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q21" value="A"> A) Sushi and ramen</label>
+                <label class="option-label"><input type="radio" name="q21" value="B"> B) Sticky rice and pad thai</label>
+                <label class="option-label"><input type="radio" name="q21" value="C"> C) Rice and curry</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>22. Which famous water festival is celebrated in Thailand from April 13-15?</span>
+                <button type="button" class="audio-btn" onclick="speakText('Which famous water festival is celebrated in Thailand from April 13 to 15?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q22" value="A"> A) Holi Festival</label>
+                <label class="option-label"><input type="radio" name="q22" value="B"> B) Sinulog Festival</label>
+                <label class="option-label"><input type="radio" name="q22" value="C"> C) Songkran Festival</label>
+            </div>
+        </div>
+
+        <!-- UNIT 4 -->
+        <div class="unit-header">Unit 4: India</div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>23. India is a large country located in which part of Asia?</span>
+                <button type="button" class="audio-btn" onclick="speakText('India is a large country located in which part of Asia?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q23" value="A"> A) South Asia</label>
+                <label class="option-label"><input type="radio" name="q23" value="B"> B) East Asia</label>
+                <label class="option-label"><input type="radio" name="q23" value="C"> C) Southeast Asia</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>24. What is the capital city of India?</span>
+                <button type="button" class="audio-btn" onclick="speakText('What is the capital city of India?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q24" value="A"> A) Manila</label>
+                <label class="option-label"><input type="radio" name="q24" value="B"> B) New Delhi</label>
+                <label class="option-label"><input type="radio" name="q24" value="C"> C) Bangkok</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>25. People in India are __________.</span>
+                <button type="button" class="audio-btn" onclick="speakText('People in India are...?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q25" value="A"> A) Japanese</label>
+                <label class="option-label"><input type="radio" name="q25" value="B"> B) Indian</label>
+                <label class="option-label"><input type="radio" name="q25" value="C"> C) Thai</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>26. A famous white marble castle in India.</span>
+                <button type="button" class="audio-btn" onclick="speakText('A famous white marble castle in India.')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q26" value="A"> A) The Grand Palace</label>
+                <label class="option-label"><input type="radio" name="q26" value="B"> B) Chocolate Hills</label>
+                <label class="option-label"><input type="radio" name="q26" value="C"> C) Taj Mahal</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>27. Which exciting "Festival of Colors" is celebrated in India?</span>
+                <button type="button" class="audio-btn" onclick="speakText('Which exciting Festival of Colors is celebrated in India?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q27" value="A"> A) Holi Festival</label>
+                <label class="option-label"><input type="radio" name="q27" value="B"> B) Songkran Festival</label>
+                <label class="option-label"><input type="radio" name="q27" value="C"> C) Children's Day</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>28. Which of these are popular Indian foods?</span>
+                <button type="button" class="audio-btn" onclick="speakText('Which of these are popular Indian foods?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q28" value="A"> A) Sushi and mochi</label>
+                <label class="option-label"><input type="radio" name="q28" value="B"> B) Rice and curry, and samosa</label>
+                <label class="option-label"><input type="radio" name="q28" value="C"> C) Pad thai and putong-puti</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>29. __________ she like Indian food?</span>
+                <button type="button" class="audio-btn" onclick="speakText('...she like Indian food?')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q29" value="A"> A) Do</label>
+                <label class="option-label"><input type="radio" name="q29" value="B"> B) Is</label>
+                <label class="option-label"><input type="radio" name="q29" value="C"> C) Does</label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-text">
+                <span>30. If you are traveling from Bangkok to New Delhi, you are going from:</span>
+                <button type="button" class="audio-btn" onclick="speakText('If you are traveling from Bangkok to New Delhi, you are going from:')">🔊 Listen</button>
+            </div>
+            <div class="options-list">
+                <label class="option-label"><input type="radio" name="q30" value="A"> A) Thailand to India</label>
+                <label class="option-label"><input type="radio" name="q30" value="B"> B) Japan to the Philippines</label>
+                <label class="option-label"><input type="radio" name="q30" value="C"> C) India to Thailand</label>
+            </div>
+        </div>
+
+        <!-- PART 2: SEQUENCING -->
+        <div class="section-header">PART 2: SEQUENCING TEST (10 Points total - 2.5 points each)</div>
+        <p style="font-style: italic; color: #666;">Directions: Read the steps for making "Putong-puti". Type numbers **1, 2, 3, or 4** in the boxes to show the right order.</p>
+
+        <div class="sequence-list">
+            <div class="sequence-item">
+                <div class="sequence-left">
+                    <input type="number" class="sequence-input" id="seq1" min="1" max="4" pattern="[1-4]*" inputmode="numeric">
+                    <span>Pour the mixture into the mold.</span>
+                </div>
+                <button type="button" class="audio-btn" onclick="speakText('Pour the mixture into the mold.')">🔊 Listen</button>
+            </div>
+            <div class="sequence-item">
+                <div class="sequence-left">
+                    <input type="number" class="sequence-input" id="seq2" min="1" max="4" pattern="[1-4]*" inputmode="numeric">
+                    <span>Prepare the ingredients.</span>
+                </div>
+                <button type="button" class="audio-btn" onclick="speakText('Prepare the ingredients.')">🔊 Listen</button>
+            </div>
+            <div class="sequence-item">
+                <div class="sequence-left">
+                    <input type="number" class="sequence-input" id="seq3" min="1" max="4" pattern="[1-4]*" inputmode="numeric">
+                    <span>Cook for 10-15 minutes.</span>
+                </div>
+                <button type="button" class="audio-btn" onclick="speakText('Cook for 10 to 15 minutes.')">🔊 Listen</button>
+            </div>
+            <div class="sequence-item">
+                <div class="sequence-left">
+                    <input type="number" class="sequence-input" id="seq4" min="1" max="4" pattern="[1-4]*" inputmode="numeric">
+                    <span>Mix the ingredients.</span>
+                </div>
+                <button type="button" class="audio-btn" onclick="speakText('Mix the ingredients.')">🔊 Listen</button>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="gradeQuiz()">Submit Test</button>
+    </form>
+
+    <div id="result-box"></div>
+</div>
+
+<script>
+    // Visual Highlight framework adjustments
+    document.querySelectorAll('.option-label').forEach(label => {
+        label.addEventListener('click', function() {
+            const radioInput = this.querySelector('input[type="radio"]');
+            if (radioInput) {
+                const nameGroup = radioInput.getAttribute('name');
+                document.querySelectorAll(`input[name="${nameGroup}"]`).forEach(sibling => {
+                    sibling.parentElement.classList.remove('selected');
+                });
+                this.classList.add('selected');
+            }
+        });
+    });
+
+    // Native Speech Engine configuration
+    function speakText(textToSpeak) {
+        window.speechSynthesis.cancel();
+        let utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = 'en-US'; 
+        utterance.rate = 0.85; 
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // Comprehensive Automated Grading System
+    function gradeQuiz() {
+        const studentName = document.getElementById('student-name').value.trim();
+        const studentNum = document.getElementById('student-number').value.trim();
+
+        if (!studentName || !studentNum) {
+            alert("Please sign in with your Name and Student Number before submitting your test!");
+            return;
+        }
+
+        let finalScore = 0;
+
+        const part1Answers = {
+            q1: "C", q2: "B", q3: "C", q4: "A", q5: "B",
+            q6: "C", q7: "A", q8: "B", q9: "B", q10: "A",
+            q11: "B", q12: "C", q13: "B", q14: "A", q15: "B",
+            q16: "A", q17: "C", q18: "B", q19: "C", q20: "A",
+            q21: "B", q22: "C", q23: "A", q24: "B", q25: "B",
+            q26: "C", q27: "A", q28: "B", q29: "C", q30: "A"
+        };
+
+        for (let key in part1Answers) {
+            const selectedOption = document.querySelector(`input[name="${key}"]:checked`);
+            if (selectedOption && selectedOption.value === part1Answers[key]) {
+                finalScore += 3;
+            }
+        }
+
+        const part2Answers = {
+            seq1: "3", 
+            seq2: "1", 
+            seq3: "4", 
+            seq4: "2"  
+        };
+
+        for (let id in part2Answers) {
+            const userStep = document.getElementById(id).value.trim();
+            if (userStep === part2Answers[id]) {
+                finalScore += 2.5;
+            }
+        }
+
+        const displayBox = document.getElementById('result-box');
+        displayBox.style.display = "block";
+        displayBox.innerHTML = `🌟 Good Job, ${studentName}! (Student #${studentNum}) <br> Your total score is: ${finalScore} / 100 Points`;
+        
+        displayBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
